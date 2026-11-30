@@ -5,7 +5,7 @@
 ------------------------------------------------------------------- */
 window.PORTFOLIO = {
   // Bump this whenever you swap an image with the same filename; it forces browsers to refetch.
-  version: "4",
+  version: "5",
   profile: {
     name: "Brian Li",
     role: "Roblox game designer & 3D artist",
@@ -112,6 +112,19 @@ window.PORTFOLIO = {
       alt: "Sculpted angler fish with a glowing lure, rows of needle teeth and a textured purple-grey hide",
       layout: "wide",
     },
+  ],
+
+  // Video clips (VFX / animation). They link out to Medal; to embed inline instead, add an mp4/gif to /img.
+  clips: [
+    { id: "thunderous-clap", name: "Thunderous Clap", category: "vfx", desc: "Inspired by Thunder Bagua from One Piece.", url: "https://medal.tv/games/roblox/clips/o2oozJhXlV5_8IJbM?invite=cr-MSxSOUgsNzAxOTE5MTQz" },
+    { id: "maharagan", name: "Maharagan", category: "vfx", desc: "Sends out a bolt of lightning and teleports you to the target if it hits.", url: "https://medal.tv/games/roblox/clips/o2opEICtUF8ZAR9Pc?invite=cr-MSxiMUosNzAxOTE5MTQz" },
+    { id: "body-flicker", name: "Body Flicker", category: "vfx", desc: "Movement effect shown in-game.", url: "https://medal.tv/games/roblox/clips/o2orQY4U6mJYyHSNo?invite=cr-MSxUbDYsNzAxOTE5MTQz" },
+    { id: "light-flight", name: "Light Flight", category: "vfx", desc: "Flight effect shown in-game.", url: "https://medal.tv/games/roblox/clips/o2oumwganyCkuWCff?invite=cr-MSxXckIsNzAxOTE5MTQz" },
+    { id: "spell-casting", name: "Spell Casting", category: "vfx", desc: "Spell-cast effects shown in-game.", url: "https://medal.tv/games/roblox/clips/o2oyjLGxGTIGaKEeS?invite=cr-MSxPQ1UsNzAxOTE5MTQz" },
+    { id: "basic-attacks", name: "Basic Attacks", category: "animation", desc: "Basic attack animation set.", url: "https://medal.tv/games/roblox/clips/o2oHQbl8TkitU3oMt?invite=cr-MSx2cnMsNzAxOTE5MTQz" },
+    { id: "running", name: "Running", category: "animation", desc: "Run cycle animation.", url: "https://medal.tv/games/roblox/clips/o2oAdQP18C-w2SYX7?invite=cr-MSxPU04sNzAxOTE5MTQz" },
+    { id: "rolling", name: "Rolling", category: "animation", desc: "Rolling animations.", url: "https://medal.tv/games/roblox/clips/o2oALUG52-FvYyqjG?invite=cr-MSxPeEosNzAxOTE5MTQz" },
+    { id: "kraken-anim", name: "Kraken", category: "animation", desc: "Animation for the Kraken boss model.", url: "https://medal.tv/games/roblox/clips/o2oFHl4rFRh8fxxpL?invite=cr-MSw5aUgsNzAxOTE5MTQz" },
   ],
 
   games: [

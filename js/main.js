@@ -17,21 +17,23 @@
   $("hero-fig").innerHTML = `<img src="${src(hero.img[0])}" alt="${esc(hero.alt || hero.name)}"><span class="cap"><span><em>Featured</em> · ${esc(hero.name)}</span><span class="tris">${esc(hero.tris)}</span></span>`;
 
   /* ---------- models ---------- */
-  const found = [...new Set(P.models.map((m) => m.category))];
+  const items = [...P.models, ...(P.clips || []).map((c) => ({ ...c, img: [] }))]; // clips link out to video
+  const found = [...new Set(items.map((m) => m.category))];
   const cats = ["all", ...found];
   const label = { all: "All", mesh: "Meshes", vfx: "VFX", animation: "Animation", gui: "GUI", art: "2D Art" };
   const layoutClass = { wide: "w4", tall: "t2", "tall-wide": "w2 t2" };
   let filter = "all";
   const grid = $("grid");
 
-  const flatList = () => P.models.filter((m) => filter === "all" || m.category === filter)
+  const flatList = () => items.filter((m) => filter === "all" || m.category === filter)
     .flatMap((m) => m.img.map((s, i) => ({ s, alt: (m.alts && m.alts[i]) || m.alt || m.name, cap: `${m.name}${m.tris ? " · " + m.tris : ""}` })));
 
   function renderGrid() {
-    const list = P.models.filter((m) => filter === "all" || m.category === filter);
+    const list = items.filter((m) => filter === "all" || m.category === filter);
     grid.classList.toggle("flat", filter !== "all");
     grid.innerHTML = list.map((m) => {
       const lay = filter === "all" ? layoutClass[m.layout] || "" : "";
+      if (m.url) return `<a class="card clip" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="stage"><span class="play" aria-hidden="true"></span><span class="kind">${esc(label[m.category] || m.category)}</span></div><div class="meta"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><p class="watch">Watch clip ↗</p></div></a>`;
       const imgs = m.img.map((s, i) => `<img src="${src(s)}" alt="${esc((m.alts && m.alts[i]) || m.alt || m.name)}" loading="lazy">`).join("");
       return `<button class="card ${lay}" data-id="${m.id}"><div class="stage">${imgs}</div><div class="meta"><h3>${esc(m.name)} <span class="tris">${esc(m.tris || "")}</span></h3><p>${esc(m.desc)}</p></div></button>`;
     }).join("");
@@ -60,7 +62,8 @@
     const c = e.target.closest(".card");
     if (!c) return;
     list = flatList();
-    const m = P.models.find((x) => x.id === c.dataset.id);
+    if (c.tagName === "A") return; // clip cards just open Medal
+    const m = items.find((x) => x.id === c.dataset.id);
     show(list.findIndex((f) => f.s === m.img[0]));
     try { lb.showModal(); } catch (_) {}
   });
