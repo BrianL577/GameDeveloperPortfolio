@@ -12,12 +12,14 @@
   $("hintro").textContent = p.intro;
   $("hroblox").href = p.links.roblox;
   $("hfacts").innerHTML = p.facts.map((f) => `<li><strong>${esc(f.value)}</strong>${esc(f.label)}</li>`).join("");
+  const src = (s) => `img/${s.includes(".") ? s : s + ".jpg"}`;
   const hero = P.models.find((m) => m.id === P.heroModel) || P.models[0];
-  $("hero-fig").innerHTML = `<img src="img/${hero.img[0]}.jpg" alt="${esc(hero.alt || hero.name)}"><figcaption><span>${esc(hero.name)} · ${esc(hero.tool)}</span><span class="tris">${esc(hero.tris)}</span></figcaption>`;
+  $("hero-fig").innerHTML = `<img src="${src(hero.img[0])}" alt="${esc(hero.alt || hero.name)}"><span class="cap"><span><em>Featured</em> · ${esc(hero.name)}</span><span class="tris">${esc(hero.tris)}</span></span>`;
 
   /* ---------- models ---------- */
-  const cats = ["all", ...new Set(P.models.map((m) => m.category))];
-  const label = { all: "All", creature: "Creatures", weapon: "Weapons", prop: "Props" };
+  const found = [...new Set(P.models.map((m) => m.category))];
+  const cats = ["all", ...found];
+  const label = { all: "All", mesh: "Meshes", vfx: "VFX", animation: "Animation", gui: "GUI", art: "2D Art" };
   const layoutClass = { wide: "w4", tall: "t2", "tall-wide": "w2 t2" };
   let filter = "all";
   const grid = $("grid");
@@ -30,7 +32,7 @@
     grid.classList.toggle("flat", filter !== "all");
     grid.innerHTML = list.map((m) => {
       const lay = filter === "all" ? layoutClass[m.layout] || "" : "";
-      const imgs = m.img.map((s, i) => `<img src="img/${s}.jpg" alt="${esc((m.alts && m.alts[i]) || m.alt || m.name)}" loading="lazy">`).join("");
+      const imgs = m.img.map((s, i) => `<img src="${src(s)}" alt="${esc((m.alts && m.alts[i]) || m.alt || m.name)}" loading="lazy">`).join("");
       return `<button class="card ${lay}" data-id="${m.id}"><div class="stage">${imgs}</div><div class="meta"><h3>${esc(m.name)} <span class="tris">${esc(m.tris || "")}</span></h3><p>${esc(m.desc)}</p></div></button>`;
     }).join("");
     requestAnimationFrame(() => grid.querySelectorAll(".card").forEach((c, i) => setTimeout(() => c.classList.add("in"), 60 * i)));
@@ -44,6 +46,7 @@
     fbox.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b));
     renderGrid();
   });
+  fbox.hidden = found.length < 2; // no filter bar until there is more than one category
   renderGrid();
 
   /* ---------- lightbox ---------- */
@@ -51,7 +54,7 @@
   let list = [], k = 0;
   const show = (j) => {
     k = (j + list.length) % list.length;
-    li.src = `img/${list[k].s}.jpg`; li.alt = list[k].alt; lc.textContent = list[k].cap;
+    li.src = src(list[k].s); li.alt = list[k].alt; lc.textContent = list[k].cap;
   };
   grid.addEventListener("click", (e) => {
     const c = e.target.closest(".card");
@@ -59,6 +62,11 @@
     list = flatList();
     const m = P.models.find((x) => x.id === c.dataset.id);
     show(list.findIndex((f) => f.s === m.img[0]));
+    try { lb.showModal(); } catch (_) {}
+  });
+  $("hero-fig").addEventListener("click", () => {
+    filter = "all"; list = flatList();
+    show(list.findIndex((f) => f.s === hero.img[0]));
     try { lb.showModal(); } catch (_) {}
   });
   $("prev").onclick = () => show(k - 1);
@@ -87,7 +95,7 @@
   $("skills").innerHTML = P.skills.map((s) => `<div class="skill"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
   $("tools").innerHTML = `<b>Daily tools:</b> ${P.tools.map(esc).join(" · ")}`;
   $("fcontact").textContent = `${p.email} · ${p.location}`;
-  $("fcta").innerHTML = `<a class="btn solid" href="mailto:${esc(p.email)}">Email me</a><a class="btn" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>`;
+  $("fcta").innerHTML = `<a class="btn solid" href="mailto:${esc(p.email)}">Email me</a><a class="btn" href="Brian_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>`;
 
   /* ---------- nav highlight ---------- */
   const links = [...document.querySelectorAll("nav .links a")];

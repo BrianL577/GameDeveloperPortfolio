@@ -10,7 +10,7 @@ window.PORTFOLIO = {
     intro:
       "Seven years designing and building Roblox games solo: low-poly models, hand-painted textures, VFX, UI, animation and the combat systems that tie them together. Currently studying Computer Science at the University of Washington.",
     email: "librian577@gmail.com",
-    location: "Issaquah, WA (Seattle area)",
+    location: "Seattle area, WA",
     links: {
       roblox: "https://www.roblox.com/users/2431701516/profile",
       linkedin: "http://www.linkedin.com/in/brian-li-376473372",
@@ -26,13 +26,13 @@ window.PORTFOLIO = {
   // Hero image: id of an entry in `models` below.
   heroModel: "leviathan",
 
-  // category: creature | weapon | prop. layout: "wide" = full row, "tall" = 1 col x 2 rows, "tall-wide" = 2 cols x 2 rows.
+  // category: mesh | vfx | animation | gui | art (filter chips appear automatically once there are two or more). layout: "wide" = full row, "tall" = 1 col x 2 rows, "tall-wide" = 2 cols x 2 rows.
   // img: files in /img (without .jpg). tris: optional.
   models: [
     {
       id: "leviathan",
       name: "Sea Leviathan",
-      category: "creature",
+      category: "mesh",
       tris: "3,784 tris",
       tool: "Blender",
       desc: "Serpentine sea monster with a hand-painted camouflage hide, translucent fins and a full set of teeth. Built for Fair Winds.",
@@ -43,7 +43,7 @@ window.PORTFOLIO = {
     {
       id: "kraken",
       name: "Kraken",
-      category: "creature",
+      category: "mesh",
       tris: "476 + 1,520 tris",
       tool: "Blender",
       desc: "Modular boss: one head and a reusable tentacle mesh with suckers, light enough to spawn many at once.",
@@ -58,7 +58,7 @@ window.PORTFOLIO = {
     {
       id: "snail",
       name: "Transponder Snail",
-      category: "creature",
+      category: "mesh",
       tris: "896 tris",
       tool: "Blender",
       desc: "Stylized creature prop with expressive eye stalks and a hand-painted shell.",
@@ -67,20 +67,20 @@ window.PORTFOLIO = {
       layout: "tall",
     },
     {
-      id: "saber",
-      name: "Wave-edged Saber",
-      category: "weapon",
+      id: "cutlass",
+      name: "Cutlass",
+      category: "mesh",
       tris: "700 tris",
       tool: "Blender",
       desc: "Curved blade with a rippled temper line and a wrapped grip.",
-      img: ["saber"],
-      alt: "Saber with a wavy dark edge and a grey crossguard",
+      img: ["cutlass"],
+      alt: "Cutlass with a curved blade, rippled dark edge and a grey crossguard",
       layout: "tall",
     },
     {
       id: "katana",
       name: "Katana",
-      category: "weapon",
+      category: "mesh",
       tris: "612 tris",
       tool: "Blender",
       desc: "Dark blade, painted wrap pattern on the hilt and a simple square guard.",
@@ -91,7 +91,7 @@ window.PORTFOLIO = {
     {
       id: "angler",
       name: "Angler Fish",
-      category: "creature",
+      category: "mesh",
       tris: "Sculpted",
       tool: "Blender",
       desc: "Early sculpt from my senior project, made before I'd learned texturing. Included to show where I started: form and silhouette first, surface work came later.",
