@@ -12,7 +12,7 @@
   $("hintro").textContent = p.intro;
   $("hroblox").href = p.links.roblox;
   $("hfacts").innerHTML = p.facts.map((f) => `<li><strong>${esc(f.value)}</strong>${esc(f.label)}</li>`).join("");
-  const src = (s) => `img/${s.includes(".") ? s : s + ".jpg"}`;
+  const src = (s) => `img/${s.includes(".") ? s : s + ".jpg"}?v=${P.version}`;
   const hero = P.models.find((m) => m.id === P.heroModel) || P.models[0];
   $("hero-fig").innerHTML = `<img src="${src(hero.img[0])}" alt="${esc(hero.alt || hero.name)}"><span class="cap"><span><em>Featured</em> · ${esc(hero.name)}</span><span class="tris">${esc(hero.tris)}</span></span>`;
 
@@ -88,14 +88,14 @@
   $("ugcbox").innerHTML = `<div id="ugcimg">${wingsSvg}</div><h3>${esc(u.name)}</h3><p class="note">${esc(u.blurb)}</p><a class="btn solid" href="${esc(u.url)}" target="_blank" rel="noopener" style="align-self:flex-start">View on Roblox</a>`;
   // Use a real render if one has been added; otherwise the illustration stays.
   const probe = new Image();
-  probe.onload = () => { $("ugcimg").innerHTML = `<img src="${esc(u.image)}" alt="${esc(u.name)} render">`; };
-  probe.src = u.image;
+  probe.onload = () => { $("ugcimg").innerHTML = `<img src="${esc(u.image)}?v=${P.version}" alt="${esc(u.name)} render">`; };
+  probe.src = `${u.image}?v=${P.version}`;
 
   /* ---------- skills + footer ---------- */
   $("skills").innerHTML = P.skills.map((s) => `<div class="skill"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
   $("tools").innerHTML = `<b>Daily tools:</b> ${P.tools.map(esc).join(" · ")}`;
   $("fcontact").textContent = `${p.email} · ${p.location}`;
-  $("fcta").innerHTML = `<a class="btn solid" href="mailto:${esc(p.email)}">Email me</a><a class="btn" href="Brian_Li_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>`;
+  $("fcta").innerHTML = `<a class="btn solid" href="mailto:${esc(p.email)}">Email me</a><a class="btn" href="Brian_Li_Resume.pdf?v=${P.version}" target="_blank" rel="noopener">Resume</a><a class="btn" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>`;
 
   /* ---------- nav highlight ---------- */
   const links = [...document.querySelectorAll("nav .links a")];

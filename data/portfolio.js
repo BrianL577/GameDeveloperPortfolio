@@ -4,6 +4,8 @@
    No other file needs to change.
 ------------------------------------------------------------------- */
 window.PORTFOLIO = {
+  // Bump this whenever you swap an image with the same filename; it forces browsers to refetch.
+  version: "3",
   profile: {
     name: "Brian Li",
     role: "Roblox game designer & 3D artist",
