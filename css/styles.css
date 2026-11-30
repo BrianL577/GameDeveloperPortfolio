@@ -103,11 +103,11 @@ dialog button{min-height:44px;min-width:44px;border-radius:999px;border:1.5px so
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.w2,.w4{grid-column:auto}.t2{grid-row:auto}.skills{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 @media(prefers-reduced-motion:reduce){.specimen,#raygroup{animation:none}html{scroll-behavior:auto}.card{opacity:1;transform:none;transition:none}#bubbles{display:none}}
 
-/* clip cards (video links) */
-a.card.clip{text-decoration:none;cursor:pointer}
-.clip .stage{flex:none;height:150px;min-height:0;position:relative;background:radial-gradient(90% 120% at 30% 0%,#17525a,#0b2a30 70%)}
-.play{width:56px;height:56px;border-radius:50%;background:var(--coral);position:relative;box-shadow:0 8px 24px -6px #000;transition:transform .2s}
-.play::after{content:"";position:absolute;left:22px;top:17px;border-left:18px solid #1a0703;border-top:11px solid transparent;border-bottom:11px solid transparent}
-.card.clip:hover .play{transform:scale(1.12)}
-.kind{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;color:var(--deep);background:var(--foam);border-radius:999px;padding:1px 10px}
-.watch{color:var(--foam)!important;font-weight:700;margin-top:8px!important}
+/* clip cards: muted looping video that plays while in view */
+.clip .stage{flex:none;aspect-ratio:16/9;min-height:0;padding:0;position:relative;background:radial-gradient(90% 120% at 30% 0%,#17525a,#0b2a30 70%)}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;background:#000}
+.clip video.on{opacity:1}
+.clip .nofile video{display:none}
+.kind{position:absolute;left:12px;top:12px;z-index:1;font-size:12px;font-weight:700;color:var(--deep);background:var(--foam);border-radius:999px;padding:1px 10px}
+.clip .watch{display:inline-block;margin-top:8px;color:var(--foam);font-weight:700;font-size:14px}
+.card.clip{cursor:default}

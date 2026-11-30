@@ -33,11 +33,31 @@
     grid.classList.toggle("flat", filter !== "all");
     grid.innerHTML = list.map((m) => {
       const lay = filter === "all" ? layoutClass[m.layout] || "" : "";
-      if (m.url) return `<a class="card clip" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="stage"><span class="play" aria-hidden="true"></span><span class="kind">${esc(label[m.category] || m.category)}</span></div><div class="meta"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><p class="watch">Watch clip ↗</p></div></a>`;
+      if (m.url) return `<div class="card clip"><div class="stage"><video muted loop playsinline preload="metadata" aria-label="${esc(m.name)} clip" data-src="clips/${m.id}.mp4?v=${P.version}"></video><span class="kind">${esc(label[m.category] || m.category)}</span></div><div class="meta"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><a class="watch" href="${esc(m.url)}" target="_blank" rel="noopener">Open on Medal ↗</a></div></div>`;
       const imgs = m.img.map((s, i) => `<img src="${src(s)}" alt="${esc((m.alts && m.alts[i]) || m.alt || m.name)}" loading="lazy">`).join("");
       return `<button class="card ${lay}" data-id="${m.id}"><div class="stage">${imgs}</div><div class="meta"><h3>${esc(m.name)} <span class="tris">${esc(m.tris || "")}</span></h3><p>${esc(m.desc)}</p></div></button>`;
     }).join("");
     requestAnimationFrame(() => grid.querySelectorAll(".card").forEach((c, i) => setTimeout(() => c.classList.add("in"), 60 * i)));
+    wireClips();
+  }
+
+  /* Clips play (muted, looping) while on screen and pause when scrolled away.
+     A missing file falls back to a plain card, so nothing looks broken. */
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let clipIO;
+  function wireClips() {
+    if (clipIO) clipIO.disconnect();
+    clipIO = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.5 });
+    grid.querySelectorAll(".clip video").forEach((v) => {
+      v.addEventListener("error", () => v.closest(".stage").classList.add("nofile"), { once: true });
+      v.addEventListener("playing", () => v.classList.add("on"));
+      v.src = v.dataset.src;
+      if (still) { v.controls = true; return; } // reduced motion: no autoplay, let them press play
+      clipIO.observe(v);
+    });
   }
   const fbox = $("filters");
   fbox.innerHTML = cats.map((c) => `<button class="chip" data-c="${c}" aria-pressed="${c === "all"}">${label[c] || c}</button>`).join("");
