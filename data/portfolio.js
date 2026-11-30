@@ -1,0 +1,155 @@
+/* ------------------------------------------------------------------
+   ALL SITE CONTENT LIVES HERE. To add work, add an entry to the
+   right list below, drop the image into /img, and redeploy.
+   No other file needs to change.
+------------------------------------------------------------------- */
+window.PORTFOLIO = {
+  profile: {
+    name: "Brian Li",
+    role: "Roblox game designer & 3D artist",
+    intro:
+      "Seven years designing and building Roblox games solo: low-poly models, hand-painted textures, VFX, UI, animation and the combat systems that tie them together. Currently studying Computer Science at the University of Washington.",
+    email: "librian577@gmail.com",
+    location: "Issaquah, WA (Seattle area)",
+    links: {
+      roblox: "https://www.roblox.com/users/2431701516/profile",
+      linkedin: "http://www.linkedin.com/in/brian-li-376473372",
+      github: "https://github.com/BrianL577",
+    },
+    facts: [
+      { value: "7 yrs", label: "on Roblox" },
+      { value: "3", label: "original games" },
+      { value: "<1k", label: "tris on most props" },
+    ],
+  },
+
+  // Hero image: id of an entry in `models` below.
+  heroModel: "leviathan",
+
+  // category: creature | weapon | prop. layout: "wide" = full row, "tall" = 1 col x 2 rows, "tall-wide" = 2 cols x 2 rows.
+  // img: files in /img (without .jpg). tris: optional.
+  models: [
+    {
+      id: "leviathan",
+      name: "Sea Leviathan",
+      category: "creature",
+      tris: "3,784 tris",
+      tool: "Blender",
+      desc: "Serpentine sea monster with a hand-painted camouflage hide, translucent fins and a full set of teeth. Built for Fair Winds.",
+      img: ["leviathan"],
+      alt: "Sea Leviathan in side view: a long eel-like body with a fanged wolf-like head, red eye, mottled grey-green hide and a blue dorsal fin",
+      layout: "wide",
+    },
+    {
+      id: "kraken",
+      name: "Kraken",
+      category: "creature",
+      tris: "476 + 1,520 tris",
+      tool: "Blender",
+      desc: "Modular boss: one head and a reusable tentacle mesh with suckers, light enough to spawn many at once.",
+      img: ["kraken-head", "kraken-tentacle"],
+      layout: "tall-wide",
+      alts: [
+        "Kraken head, front view, pink with darker spots and white eyes",
+        "Kraken tentacle, tapering with suckers along one side",
+      ],
+      
+    },
+    {
+      id: "snail",
+      name: "Transponder Snail",
+      category: "creature",
+      tris: "896 tris",
+      tool: "Blender",
+      desc: "Stylized creature prop with expressive eye stalks and a hand-painted shell.",
+      img: ["snail"],
+      alt: "Cartoon snail with eye stalks and a blue shell holding a dial pad",
+      layout: "tall",
+    },
+    {
+      id: "saber",
+      name: "Wave-edged Saber",
+      category: "weapon",
+      tris: "700 tris",
+      tool: "Blender",
+      desc: "Curved blade with a rippled temper line and a wrapped grip.",
+      img: ["saber"],
+      alt: "Saber with a wavy dark edge and a grey crossguard",
+      layout: "tall",
+    },
+    {
+      id: "katana",
+      name: "Katana",
+      category: "weapon",
+      tris: "612 tris",
+      tool: "Blender",
+      desc: "Dark blade, painted wrap pattern on the hilt and a simple square guard.",
+      img: ["katana"],
+      alt: "Katana with a black blade and blue-and-white wrapped hilt",
+      layout: "wide",
+    },
+    {
+      id: "angler",
+      name: "Angler Fish",
+      category: "creature",
+      tris: "Sculpted",
+      tool: "Blender",
+      desc: "Early sculpt from my senior project, made before I'd learned texturing. Included to show where I started: form and silhouette first, surface work came later.",
+      img: ["angler"],
+      alt: "Sculpted angler fish with a glowing lure, rows of needle teeth and a textured purple-grey hide",
+      layout: "wide",
+    },
+  ],
+
+  games: [
+    {
+      name: "Arcanum",
+      audience: "Hardcore PvP roguelike for fans of Rogue Lineage and Deepwoken",
+      url: "https://www.roblox.com/games/72287296719668/Arcanum",
+      points: [
+        "Class-based combat: a Brawler kit with spells, shared cooldowns, combo passives and feints",
+        "Fluid movement with wall-running",
+        "Combat VFX, animation and UI; admin panel for moderation",
+      ],
+    },
+    {
+      name: "Fair Winds",
+      audience: "Pirate-adventure roguelike for One Piece fans",
+      url: "https://www.roblox.com/games/99013438118653/Fair-Winds",
+      points: [
+        "Tiling ocean surface with custom normal and metalness maps",
+        "Low-poly sea creatures: Leviathan and Kraken",
+        "Aimed at an underserved niche between anime fans and roguelike players",
+      ],
+    },
+    {
+      name: "Battle for Brainrots",
+      audience: "Trend-driven Cops-and-Robbers game for a general audience (2025)",
+      url: "https://www.roblox.com/games/101379354479814/Battle-For-Brainrots",
+      points: [
+        "Built to ride the Steal a Brainrot trend, with a cross-server shop",
+        "Ragdoll-driven chases between cops and robbers",
+        "Shelved when the trend faded before launch: a lesson in scoping to market timing",
+      ],
+    },
+  ],
+
+  ugc: {
+    name: "Demon Wings",
+    blurb: "UGC back accessory made for the Roblox Marketplace.",
+    url: "https://www.roblox.com/catalog/136176043613611/Demon-Wings",
+    // Drop a real render at /img/demon-wings.png (or .jpg) to replace the illustration.
+    image: "img/demon-wings.png",
+  },
+
+  skills: [
+    ["3D art", "Blender low-poly modeling, UV unwrapping, hand-painted textures, PBR normal and metalness maps, triangle budgets"],
+    ["Game design", "Combat and class design, movement, audience targeting, monetization"],
+    ["VFX & animation", "Particle and beam effects, combat and character animation"],
+    ["UI & 2D", "GUI design, icons, thumbnails and 2D game art in paint.net and Sketchbook"],
+    ["Building", "Environments and maps in Roblox Studio"],
+    ["Technical", "AI-directed Luau scripting with Claude Code; C++ and Java from a CS degree"],
+  ],
+
+  tools: ["Roblox Studio", "Blender", "paint.net", "Sketchbook"],
+};

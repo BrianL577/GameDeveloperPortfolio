@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Li — Roblox Game Designer &amp; 3D Artist</title>
+<meta name="description" content="Portfolio of Brian Li: Roblox game designer and 3D artist. Low-poly Blender models, hand-painted textures, VFX, UI and three original games.">
+<meta name="theme-color" content="#071e22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brian Li — Roblox Game Designer & 3D Artist">
+<meta property="og:description" content="Seven years of Roblox development: 3D models, VFX, UI, animation and game design.">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#models">Skip to work</a>
+<nav aria-label="Primary"><div class="wrap">
+  <b id="navname">Brian Li</b>
+  <span class="links"><a href="#models">Models</a><a href="#games">Games</a><a href="#ugc">UGC &amp; skills</a><a href="#contact">Contact</a></span>
+</div></nav>
+
+<header class="hero band">
+  <svg class="rays" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff3e6" stop-opacity=".22"/><stop offset="1" stop-color="#bff3e6" stop-opacity="0"/></linearGradient></defs>
+    <g id="raygroup">
+      <polygon points="620,0 700,0 560,700 360,700" fill="url(#ray)"/>
+      <polygon points="820,0 860,0 820,700 690,700" fill="url(#ray)"/>
+      <polygon points="960,0 1040,0 1120,700 900,700" fill="url(#ray)"/>
+      <polygon points="380,0 410,0 220,700 120,700" fill="url(#ray)" opacity=".6"/>
+    </g>
+  </svg>
+  <canvas id="bubbles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1 id="hname"></h1>
+      <p class="role" id="hrole"></p>
+      <p class="intro" id="hintro"></p>
+      <div class="cta">
+        <a class="btn solid" href="#models">See the models</a>
+        <a class="btn" id="hroblox" href="#">Roblox profile</a>
+      </div>
+      <ul class="facts" id="hfacts"></ul>
+    </div>
+    <figure class="specimen" id="hero-fig"></figure>
+  </div>
+</header>
+
+<section id="models" class="band">
+  <div class="wrap">
+    <h2>3D models</h2>
+    <p class="lead">Modeled, UV-unwrapped and hand-painted in Blender, built for Roblox MeshParts on tight triangle budgets. Screenshots are straight from the Blender viewport. Select any model to enlarge it.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter models"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="games" class="band deep">
+  <div class="wrap">
+    <h2>Games</h2>
+    <p class="lead">Three original projects, each aimed at a specific audience. None has launched publicly; each was designed, modeled and built solo, with AI tools helping with gameplay code.</p>
+    <div class="games" id="gamelist"></div>
+  </div>
+</section>
+
+<section id="ugc" class="band">
+  <div class="wrap two">
+    <div class="ugc" id="ugcbox"></div>
+    <div>
+      <h2>Skills</h2>
+      <div class="skills" id="skills"></div>
+      <p class="toolline" id="tools"></p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="band deep">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something</h2>
+      <p id="fcontact"></p>
+    </div>
+    <div class="cta" id="fcta"></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Model preview">
+  <img id="lbimg" alt="">
+  <div class="bar"><span id="lbcap"></span><span><button id="prev" aria-label="Previous">‹</button> <button id="next" aria-label="Next">›</button> <button id="close">Close</button></span></div>
+</dialog>
+
+<script src="data/portfolio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
