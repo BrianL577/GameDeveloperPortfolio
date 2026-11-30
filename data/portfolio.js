@@ -41,6 +41,17 @@ window.PORTFOLIO = {
       layout: "wide",
     },
     {
+      id: "gore-serpent",
+      name: "Gore Serpent",
+      category: "mesh",
+      tris: "3,156 tris",
+      tool: "Blender",
+      desc: "Skeletal serpent with an antlered skull, a long vertebrae spine and blood-stained gradient painting.",
+      img: ["gore-serpent"],
+      alt: "Gore Serpent: a bone-white skull with antlers and fangs leading a long spine of ribs stained dark red",
+      layout: "wide",
+    },
+    {
       id: "kraken",
       name: "Kraken",
       category: "mesh",
